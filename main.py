@@ -48,3 +48,4 @@ jobs:
           curl -f http://localhost:8501/_stcore/health
 
 """)
+st.image("pending.png")
