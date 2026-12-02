@@ -4,6 +4,7 @@ st.text("By using a simple streamlit script im trying to understand the behaviou
         "action ci/cd")
 st.link_button("Go to repo",r"https://github.com/itayfroo/CICDomega.git")
 st.code("""
+
 name: Python CI
 
 on:
@@ -33,7 +34,6 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install -r requirements.txt
-          python -m pip install -r requirements-dev.txt
 
       - name: Check syntax
         run: python -m compileall .
@@ -46,7 +46,6 @@ jobs:
           streamlit run main.py > streamlit.log 2>&1 &
           sleep 10
           curl -f http://localhost:8501/_stcore/health
-
 """)
 st.image("pending.png")
 st.image("sucsess.png")
