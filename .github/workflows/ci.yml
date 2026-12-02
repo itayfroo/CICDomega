@@ -1,7 +1,10 @@
+
 name: Python CI
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -17,14 +20,21 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: '3.14'
+          cache: pip
 
       - name: Install dependencies
         run: |
-          pip install -r requirements.txt
-          pip install pytest
+          python -m pip install -r requirements.txt
+          python -m pip install pytest
 
       - name: Check syntax
-        run: python -m py_compile main.py
+        run: python -m compileall .
 
       - name: Run tests
-        run: python -m pytest
+        run: python -m pytest -v
+
+      - name: Test Streamlit startup
+        run: |
+          streamlit run main.py > streamlit.log 2>&1 &
+          sleep 10
+          curl -f http://localhost:8501/_stcore/health
