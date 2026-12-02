@@ -49,3 +49,4 @@ jobs:
 
 """)
 st.image("pending.png")
+st.image("sucsess.png")
